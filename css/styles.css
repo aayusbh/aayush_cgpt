@@ -1,0 +1,269 @@
+/* css/styles.css
+   Core styling — mobile-first
+   Variables, typographic scale, base layout.
+*/
+
+/* CSS Variables */
+:root{
+  --bg:#121212;              /* page background (very dark) */
+  --panel:#181818;           /* panel/darker area */
+  --muted:#a8a8a8;           /* subdued text */
+  --text:#f5f5f5;            /* primary text */
+  --accent:#d33b3b;          /* red accent used for links/buttons */
+  --accent-dark:#b12e2e;
+  --radius:8px;
+  --container-padding:1rem;
+  --max-width:1100px;
+  --font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-family);
+  font-weight:400;
+  background:linear-gradient(180deg, var(--bg), #0f0f0f);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+/* Utility container */
+.container{
+  max-width:var(--max-width);
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:var(--container-padding);
+  padding-right:var(--container-padding);
+}
+
+/* Skip link for accessibility */
+.skip-link{
+  position:fixed;
+  left:8px;
+  top:8px;
+  background:#fff;
+  color:#222;
+  padding:6px 10px;
+  border-radius:6px;
+  z-index:1000;
+  transform:translateY(-150%);
+  transition:transform .18s ease;
+}
+.skip-link:focus{transform:none}
+
+/* Header */
+.site-header{
+  background:rgba(0,0,0,0.25);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  position:sticky;
+  top:0;
+  z-index:60;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+  gap:1rem;
+  padding:0.5rem var(--container-padding);
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* Brand */
+.brand .logo{
+  text-decoration:none;
+  color:var(--text);
+  display:inline-flex;
+  align-items:baseline;
+  gap:.35rem;
+}
+.logo-first{
+  font-weight:700;
+  font-size:1.25rem;
+}
+.logo-last{
+  color:var(--muted);
+  font-weight:300;
+  margin-left:4px;
+  font-size:1.05rem;
+}
+
+/* Nav */
+.site-nav{display:flex;align-items:center;gap:1rem}
+
+/* Menu (desktop) */
+.menu{
+  display:flex;
+  gap:1rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.menu a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.95rem;
+  padding:.4rem .55rem;
+  border-radius:6px;
+}
+.menu a:hover, .menu a:focus{color:var(--text); background:rgba(255,255,255,0.02); outline:none}
+.menu a.cta{
+  color:var(--accent);
+  font-weight:600;
+}
+.menu a.cta:hover{color:#fff; background:linear-gradient(90deg,var(--accent),var(--accent-dark))}
+
+/* Hamburger (mobile) */
+.menu-toggle{
+  background:transparent;
+  border:0;
+  padding:.25rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.hamburger{
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--text);
+  position:relative;
+  border-radius:2px;
+}
+.hamburger::before, .hamburger::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+}
+.hamburger::before{top:-7px}
+.hamburger::after{bottom:-7px}
+
+/* HERO */
+.hero{
+  padding:2.25rem var(--container-padding) 3rem;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+/* Grid for hero content */
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:2rem;
+  align-items:center;
+}
+
+/* Left content */
+.hero-content{
+  max-width:680px;
+}
+
+/* Name / heading */
+.name{
+  font-size:2.8rem;
+  margin:0 0 .25rem 0;
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+.name .first{color:var(--text)}
+.name .last{color:var(--muted); font-weight:400}
+
+/* Role and affiliation */
+.role{
+  color:var(--accent);
+  font-weight:600;
+  margin:.2rem 0;
+}
+.affiliation{color:var(--muted); font-size:.95rem; margin:.35rem 0 1rem 0}
+
+/* Intro paragraph */
+.intro p{color:var(--muted); margin:.5rem 0}
+.intro a{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+
+/* Latest posts */
+.latest-heading{font-size:1.5rem; margin-top:1.2rem; font-weight:600}
+.latest-list{list-style:none;padding:0;margin:0}
+.latest-list li{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  padding:.6rem 0;
+  border-bottom:1px dashed rgba(255,255,255,0.02);
+}
+.latest-list time{font-weight:600;color:var(--muted);min-width:110px;font-size:.9rem}
+.latest-list a{color:var(--accent); text-decoration:none}
+.latest-list a:hover, .latest-list a:focus{text-decoration:underline; outline:none}
+
+/* Social icons row */
+.contact-icons{display:flex;gap:1rem;justify-content:flex-start;margin-top:1.25rem}
+.icon-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  background:rgba(255,255,255,0.03);
+  border-radius:10px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  font-size:1.05rem;
+  transition:transform .18s ease, background .18s ease;
+}
+.icon-link:focus, .icon-link:hover{transform:translateY(-3px); background:rgba(255,255,255,0.05); outline:none}
+
+/* Right column profile image */
+.hero-image{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:auto;
+}
+.hero-image figure{
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,0.6);
+  border:8px solid rgba(255,255,255,0.02);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Section general */
+.section{
+  padding:2rem var(--container-padding);
+  color:var(--muted);
+}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid rgba(255,255,255,0.03);
+  padding:1.25rem 0;
+  background:transparent;
+}
+.footer-inner{max-width:var(--max-width); margin:0 auto; padding:0 var(--container-padding); text-align:center}
+.footer-inner p{color:var(--muted); font-size:.9rem; margin:0}
+
+/* Accessibility focus outline */
+a:focus, button:focus { outline:3px solid rgba(211,59,59,0.25); outline-offset:3px; }
+
+/* Small screen adjustments are in responsive.css */

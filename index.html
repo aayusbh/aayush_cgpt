@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Aayush Bhatta — Teaching Assistant. Personal website with blog, projects and contact." />
+  <meta name="theme-color" content="#1f1f1f" />
+  <title>Aayush Bhatta — Teaching Assistant</title>
+
+  <!-- Open Graph (basic) -->
+  <meta property="og:title" content="Aayush Bhatta — Teaching Assistant" />
+  <meta property="og:description" content="Teaching assistant, research in structural vibrations and energy harvesting. Latest posts and contact links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/profile.jpg" />
+
+  <!-- Google font (visually similar) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicons placeholder (optional) -->
+  <link rel="icon" href="assets/icons/favicon.ico" />
+
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="/" class="logo" aria-label="Home">
+          <span class="logo-first">Aayush</span><span class="logo-last"> Bhatta</span>
+        </a>
+      </div>
+
+      <nav class="site-nav" role="navigation" aria-label="Main navigation">
+        <button id="menu-toggle" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Open menu">
+          <span class="hamburger"></span>
+        </button>
+
+        <ul id="primary-menu" class="menu">
+          <li><a href="#home" data-scroll>HOME</a></li>
+          <li><a href="#blog" data-scroll>BLOG</a></li>
+          <li><a href="#projects" data-scroll>PROJECTS</a></li>
+          <li><a href="#teaching" data-scroll>TEACHINGS</a></li>
+          <li><a href="#contact" class="cta" data-scroll>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main id="main" class="main" role="main">
+    <section id="home" class="hero container">
+      <div class="hero-grid">
+        <!-- Left column (text) -->
+        <div class="hero-content">
+          <h1 class="name">
+            <span class="first">Aayush</span>
+            <span class="last"> Bhatta</span>
+          </h1>
+          <p class="role">Teaching Assistant</p>
+          <p class="affiliation"><strong>DMAE</strong> , Pulchowk Campus<br>Tribhuvan University</p>
+
+          <div class="intro">
+            <p>Welcome! I am a teaching assistant at the Department of Mechanical and Aerospace Engineering of IOE-Pulchowk Campus, Tribhuvan University. My main research interests are in the field of Structural Vibrations and Energy Harvesting.</p>
+            <p>If you have any questions, curiosities or would like to collaborate, please feel free to <a href="#contact" data-scroll>contact me</a>!</p>
+          </div>
+
+          <h2 class="latest-heading">latest posts</h2>
+          <ul class="latest-list" id="blog">
+            <li>
+              <time datetime="2024-05-14">May 14, 2024</time>
+              <a href="#post-1">Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra</a>
+            </li>
+            <li>
+              <time datetime="2024-05-01">May 01, 2024</time>
+              <a href="#post-2">a post with tabs</a>
+            </li>
+            <li>
+              <time datetime="2024-04-29">Apr 29, 2024</time>
+              <a href="#post-3">a post with typograms</a>
+            </li>
+          </ul>
+
+          <div class="contact-icons" id="contact" aria-label="Social links">
+            <a class="icon-link" href="mailto:your@email.com" aria-label="Email">✉</a>
+            <a class="icon-link" href="#" aria-label="Google profile">g</a>
+            <a class="icon-link" href="#" aria-label="LinkedIn">in</a>
+            <a class="icon-link" href="#" aria-label="RSS">rss</a>
+          </div>
+
+        </div>
+
+        <!-- Right column (profile image) -->
+        <aside class="hero-image" role="complementary" aria-label="Profile picture">
+          <figure>
+            <img src="images/profile.jpg" alt="Aayush Bhatta photo" width="320" height="320" loading="lazy">
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Minimal Projects / Teaching section placeholders to reflect nav -->
+    <section id="projects" class="section container">
+      <h2>projects</h2>
+      <p>Project examples and links will go here. (Placeholder)</p>
+    </section>
+
+    <section id="teaching" class="section container">
+      <h2>teachings</h2>
+      <p>Course pages, labs and resources. (Placeholder)</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner container">
+      <p class="copyright">© Copyright <span id="year"></span> Aayush Bhatta. powered by Jekyll with al-folio theme. hosted by GitHub Pages. photos from Unsplash. Last updated: <time datetime="2024-11-30">November 30, 2024.</time></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

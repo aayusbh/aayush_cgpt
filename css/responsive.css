@@ -1,0 +1,61 @@
+/* css/responsive.css
+   Mobile-first adjustments and breakpoints
+*/
+
+/* Default mobile styles (already mostly mobile-first in styles.css) */
+.menu{display:none} /* hide desktop menu on small screens */
+.menu-toggle{display:inline-flex}
+
+/* Small devices: max-width 767px */
+@media (max-width: 767px){
+  .header-inner{height:56px}
+  .name{font-size:2.2rem}
+  .hero{padding:1.5rem var(--container-padding)}
+  .hero-grid{grid-template-columns:1fr; gap:1.25rem}
+  .hero-image figure{width:220px;height:220px}
+  .latest-list time{min-width:90px}
+  .container{padding-left:.85rem; padding-right:.85rem}
+  /* Slide-in menu */
+  #primary-menu[aria-hidden="true"]{display:none}
+  #primary-menu[aria-hidden="false"]{
+    position:fixed;
+    inset:64px 12px auto auto;
+    right:12px;
+    top:64px;
+    background:rgba(12,12,12,0.98);
+    border-radius:10px;
+    padding:.8rem;
+    display:flex;
+    flex-direction:column;
+    gap:.45rem;
+    box-shadow:var(--shadow);
+    z-index:100;
+  }
+  #primary-menu a{display:block;padding:.6rem .9rem}
+  .menu-toggle{display:inline-flex}
+}
+
+/* Tablet */
+@media (min-width:768px) and (max-width:1024px){
+  .header-inner{height:64px}
+  .hero-grid{grid-template-columns:1fr 360px; gap:2rem;}
+  .hero-image figure{width:280px;height:280px}
+  .menu{display:flex}
+  .menu-toggle{display:none}
+  .container{padding-left:1rem;padding-right:1rem}
+}
+
+/* Desktop (min-width:1025px) */
+@media (min-width:1025px){
+  .hero{padding:3.25rem var(--container-padding) 4rem}
+  .hero-grid{grid-template-columns: 1fr 360px; align-items:center; gap:3rem}
+  .menu{display:flex}
+  .menu-toggle{display:none}
+  .hero-image figure{width:320px;height:320px}
+  .name{font-size:3rem}
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  * { transition:none !important; animation:none !important; }
+}
